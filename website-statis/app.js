@@ -20,24 +20,21 @@
   // ---------- SEED ----------
   const SEED = {
     mbg: [
-      { id: 'mbg1', name: 'MBG Dapur Pusat',   lat: -6.200, lon: 106.816, area: 'Jakarta Pusat' },
-      { id: 'mbg2', name: 'MBG Dapur Timur',   lat: -6.225, lon: 106.900, area: 'Jakarta Timur' },
-      { id: 'mbg3', name: 'MBG Dapur Selatan', lat: -6.260, lon: 106.810, area: 'Jakarta Selatan' },
+      { id: 'mbg1', name: 'Dapur MBG Matraman (contoh)', lat: -6.2006, lon: 106.8616, area: 'Matraman, Jakarta Timur' },
+      { id: 'mbg2', name: 'Dapur MBG Cakung (contoh)',   lat: -6.1850, lon: 106.9420, area: 'Cakung, Jakarta Timur' },
+      { id: 'mbg3', name: 'Dapur MBG Kebon Pala (contoh)', lat: -6.2595, lon: 106.8780, area: 'Makasar, Jakarta Timur' },
     ],
     panti: [
-      { id: 'p1', name: 'Panti Harapan',       lat: -6.210, lon: 106.830, capacity: 120, need: 60, area: 'Jakarta Pusat' },
-      { id: 'p2', name: 'Panti Kasih Ibu',     lat: -6.240, lon: 106.870, capacity: 80,  need: 50, area: 'Jakarta Selatan' },
-      { id: 'p3', name: 'Panti Bina Sejahtera',lat: -6.195, lon: 106.860, capacity: 100, need: 80, area: 'Jakarta Pusat' },
-      { id: 'p4', name: 'Panti Sinar Harapan', lat: -6.235, lon: 106.910, capacity: 60,  need: 40, area: 'Jakarta Timur' },
-      { id: 'p5', name: 'Panti Amanah',        lat: -6.270, lon: 106.800, capacity: 150, need: 70, area: 'Jakarta Selatan' },
+      { id: 'p1', name: 'Panti Istana Yatim YDKJT (Cakung)', lat: -6.176129, lon: 106.962438, capacity: 120, need: 60, area: 'Jl. Tambun Rengas, Cakung Timur (Jakarta Timur)' },
+      { id: 'p2', name: 'Panti Yatim & Dhuafa Mizan Amanah (Pondok Bambu)', lat: -6.23770, lon: 106.90516, capacity: 80, need: 50, area: 'Pondok Bambu, Duren Sawit (Jakarta Timur)' },
+      { id: 'p3', name: 'PYI Yatim & Zakat Cab. Kebon Pala Halim', lat: -6.26690, lon: 106.88282, capacity: 100, need: 80, area: 'Kebon Pala, Makasar (Jakarta Timur)' },
+      { id: 'p4', name: 'Panti Yatim Indonesia Cab. Rawamangun', lat: -6.19289, lon: 106.88584, capacity: 60, need: 40, area: 'Rawamangun, Pulo Gadung (Jakarta Timur)' },
+      { id: 'p5', name: 'Panti Yatim Indonesia Cab. Duren Sawit', lat: -6.23430, lon: 106.91630, capacity: 150, need: 70, area: 'Duren Sawit (Jakarta Timur)' },
     ],
     tps: [
-      { id: 't1', name: 'TPS Pusat',   lat: -6.205, lon: 106.845, area: 'Jakarta Pusat' },
-      { id: 't2', name: 'TPS Timur',   lat: -6.230, lon: 106.920, area: 'Jakarta Timur' },
-      { id: 't3', name: 'TPS Selatan', lat: -6.265, lon: 106.825, area: 'Jakarta Selatan' },
-    ],
-    users: [
-      { id: 'u_admin', name: 'Administrator', username: 'admin', password: '123456', role: 'Admin' },
+      { id: 't1', name: 'TPS Cakung (contoh)',      lat: -6.1835, lon: 106.9475, area: 'Cakung, Jakarta Timur' },
+      { id: 't2', name: 'TPS Matraman (contoh)',    lat: -6.2035, lon: 106.8645, area: 'Matraman, Jakarta Timur' },
+      { id: 't3', name: 'TPS Duren Sawit (contoh)', lat: -6.2360, lon: 106.9190, area: 'Duren Sawit, Jakarta Timur' },
     ],
   };
 
