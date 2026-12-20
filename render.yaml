@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: foodbridge-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DB_PATH
+        value: /data/foodbridge.db
+    disk:
+      name: foodbridge-data
+      mountPath: /data
+      sizeGB: 1

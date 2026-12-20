@@ -6,3 +6,6 @@ backend/foodbridge.db
 frontend/dist/
 .env
 .venv/
+backend/_test.db
+frontend/.env.production
+.DS_Store

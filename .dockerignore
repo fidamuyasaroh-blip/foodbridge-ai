@@ -1,0 +1,11 @@
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+frontend/dist
+backend/foodbridge.db
+.git
+.venv
+tests
+website-statis
+Manual-Book-FoodBridge-AI.pdf

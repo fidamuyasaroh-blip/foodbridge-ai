@@ -45,11 +45,10 @@ Seed otomatis (saat DB kosong):
 - 5 panti: Bina Kasih, Nur Hidayah, Al-Ikhlas, Harapan, Anak Mandiri (kapasitas & kebutuhan)
 - 3 TPS: Winongo, Klegen, Manisrejo
 
-## Cara Menjalankan
+## Cara Menjalankan (Lokal)
 
 ### 1) Backend (FastAPI)
 ```bash
-cd D:\foodbridge-ai
 python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --reload --port 8000
 ```
@@ -58,11 +57,33 @@ python -m uvicorn backend.main:app --reload --port 8000
 
 ### 2) Frontend (React)
 ```bash
-cd D:\foodbridge-ai\frontend
+cd frontend
 npm install
 npm run dev
 ```
 - UI: http://localhost:5173 (proxy `/api` -> `localhost:8000`)
+
+## Deploy (Production)
+
+Project ini sudah disiapkan untuk **single-service deploy** (FastAPI serve API + hasil build frontend) via Docker.
+
+### Opsi A ? Render (Blueprint, Docker)
+1. Push repo ini ke GitHub.
+2. Di Render: **New +** ? **Blueprint** ? pilih repo `foodbridge-ai`.
+3. Render akan baca `render.yaml` (disk `/data` untuk SQLite, health check `/health`).
+4. Setelah deploy, buka URL service. Frontend & API satu origin (`/api/*`).
+
+### Opsi B ? Docker manual (VPS / Railway / Fly.io)
+```bash
+docker build -t foodbridge-ai .
+docker run -p 8000:8000 -v foodbridge_data:/data foodbridge-ai
+```
+Buka `http://localhost:8000`.
+
+### Konfigurasi env
+- `DB_PATH` : path file SQLite (default `backend/foodbridge.db`; di Docker `/data/foodbridge.db`)
+- `CORS_ORIGINS` : daftar origin dipisah koma (default `*`)
+- `VITE_API_BASE` : base URL API untuk frontend build (default `/api`; set ke `https://api.example.com` jika frontend dipisah)
 
 ## Alur End-to-End
 1. **Input MBG** — `POST /surplus` (donor, nama, porsi, waktu produksi, expiry, lat/lon opsional).

@@ -1,4 +1,4 @@
-const BASE = "/api";
+const BASE = (import.meta.env.VITE_API_BASE || "/api").replace(/\/$/, "");
 
 async function req(path, options = {}) {
   const res = await fetch(`${BASE}${path}`, {
@@ -16,6 +16,7 @@ async function req(path, options = {}) {
 }
 
 export const api = {
+  base: BASE,
   donors: () => req("/donors"),
   recipients: () => req("/recipients"),
   tps: () => req("/tps"),

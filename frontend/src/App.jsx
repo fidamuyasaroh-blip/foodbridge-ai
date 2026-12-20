@@ -372,7 +372,7 @@ export default function App() {
         </div>
       )}
 
-      <div className="footer-note">FoodBridge AI — demo FastAPI + SQLite/Haversine + React/Leaflet. API docs: <a href="http://localhost:8000/docs" target="_blank" rel="noreferrer">localhost:8000/docs</a></div>
+      <div className="footer-note">FoodBridge AI - demo FastAPI + SQLite/Haversine + React/Leaflet. API docs: <a href={(api.base.startsWith("http") ? api.base : "") + "/docs"} target="_blank" rel="noreferrer">/docs</a></div>
     </div>
   );
 }

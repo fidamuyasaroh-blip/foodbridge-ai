@@ -2,7 +2,9 @@ import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "foodbridge.db")
+_default_db = os.path.join(os.path.dirname(__file__), "foodbridge.db")
+DB_PATH = os.environ.get("DB_PATH", _default_db)
+os.makedirs(os.path.dirname(os.path.abspath(DB_PATH)), exist_ok=True)
 
 
 def get_conn():
