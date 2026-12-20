@@ -65,7 +65,16 @@ npm run dev
 
 ## Deploy (Production)
 
-Project ini sudah disiapkan untuk **single-service deploy** (FastAPI serve API + hasil build frontend) via Docker.
+### Opsi Vercel (direkomendasikan)
+Repo ini sudah punya `vercel.json` + `api/index.py`:
+- Frontend static di-build otomatis (`frontend/dist`)
+- API FastAPI jalan sebagai serverless function di `/api/*`
+- SQLite memakai `/tmp/foodbridge.db` pada Vercel (ephemeral; cocok demo. Untuk produksi permanen, ganti ke database eksternal).
+
+Import repo ke Vercel ? Framework **Vite** ? root `frontend` atau biarkan default dengan `vercel.json` ? Deploy.
+
+### Opsi Docker / Render (single-service)
+Project ini juga bisa di-deploy sebagai **single-service** (FastAPI serve API + hasil build frontend) via Docker.
 
 ### Opsi A ? Render (Blueprint, Docker)
 1. Push repo ini ke GitHub.
