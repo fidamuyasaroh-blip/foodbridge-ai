@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<title>Manual Book - FoodBridge AI</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;color:#1a2e22;margin:40px 48px;line-height:1.6;font-size:12.5px}
+h1{color:#166534;font-size:26px;margin-bottom:2px} .sub{color:#5f7468;margin-top:0;margin-bottom:24px}
+h2{color:#166534;font-size:16px;border-bottom:2px solid #dcfce7;padding-bottom:6px;margin-top:26px}
+h3{font-size:13.5px;color:#1a2e22;margin-bottom:4px}
+.box{background:#f0fdf4;border:1px solid #bfe4cc;border-radius:8px;padding:12px 16px;margin:10px 0}
+.bad{background:#fef2f2;border-color:#f2d6d3}
+ol,ul{margin:6px 0 10px 20px} li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12px}
+th,td{border:1px solid #d6e5dc;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0faf4;color:#166534}
+code{background:#f3f5f4;padding:1px 5px;border-radius:4px;font-size:11.5px}
+.cover{margin-bottom:10px}
+.footer{margin-top:30px;font-size:11px;color:#7a8d84;border-top:1px solid #e3ebe6;padding-top:10px}
+</style></head><body>
+<div class="cover">
+  <h1>FoodBridge AI</h1>
+  <p class="sub">Manual Book Aplikasi &middot; Sistem Redistribusi Surplus Makanan MBG Berbasis GIS &amp; AI Matching</p>
+  <div class="box"><strong>URL Aplikasi (demo):</strong> https://naylaaurellia18-web.github.io/foodbridge-ai/<br>
+  <strong>Repository:</strong> https://github.com/naylaaurellia18-web/foodbridge-ai<br>
+  <strong>Versi:</strong> 1.0 (Demo Statis) &middot; <strong>Tanggal:</strong> 2026</div>
+</div>
+
+<h2>1. Tentang Aplikasi</h2>
+<p>FoodBridge AI adalah sistem untuk menyelamatkan surplus makanan dari dapur MBG (Makan Bergizi Gratis). Aplikasi menyaring kelayakan makanan, lalu menyalurkan makanan <em>layak</em> ke panti asuhan terbaik menggunakan AI Matching berbasis GIS, atau mengarahkan makanan <em>tidak layak</em> ke TPS terdekat. Seluruh keputusan tercatat pada log distribusi.</p>
+
+<h2>2. Cara Membuka Aplikasi</h2>
+<ul>
+  <li><strong>Online (disarankan):</strong> buka <code>https://naylaaurellia18-web.github.io/foodbridge-ai/</code> di browser (Chrome/Edge).</li>
+  <li><strong>Offline (tanpa server):</strong> unduh/clone repo, lalu klik 2x file <code>website-statis/index.html</code>.</li>
+</ul>
+<p><em>Catatan:</em> peta GIS (Leaflet/OpenStreetMap) memerlukan koneksi internet untuk memuat tile peta. Fitur data, login, dan AI Matching tetap berjalan tanpa internet.</p>
+
+<h2>3. Akun Demo</h2>
+<table><tr><th>Username</th><th>Password</th><th>Peran</th></tr>
+<tr><td>admin</td><td>123456</td><td>Admin</td></tr></table>
+<p>Pengguna baru dapat mendaftar melalui tab <strong>Daftar</strong> (peran: Donor MBG / Panti Asuhan / Petugas TPS / Admin). Data akun tersimpan di <em>localStorage</em> browser.</p>
+
+<h2>4. Alur Penggunaan (End-to-End)</h2>
+<ol>
+  <li><strong>Login</strong> &rarr; masuk ke Beranda (lihat statistik &amp; alur sistem).</li>
+  <li><strong>Donor MBG &rarr; Input Surplus:</strong> pilih sumber MBG, isi nama makanan, porsi, waktu produksi, expiry, dan kondisi (Layak/Tidak Layak), lalu klik <em>Simpan Surplus</em>.</li>
+  <li><strong>Filter kelayakan otomatis:</strong>
+    <ul>
+      <li><span style="color:#166534;font-weight:700">LAYAK</span> (belum kedaluwarsa &amp; kondisi layak) &rarr; status <code>READY_TO_MATCH</code>, lanjut ke AI Matching.</li>
+      <li><span style="color:#c03a2e;font-weight:700">TIDAK LAYAK</span> (kondisi tidak layak / expiry lewat) &rarr; sistem otomatis cari TPS terdekat (Haversine) dan catat log <code>DISPOSED_TO_TPS</code>.</li>
+    </ul>
+  </li>
+  <li><strong>AI Matching (surplus layak):</strong> buka menu <em>AI Matching</em> atau klik tombol <em>Proses AI Matching</em> pada baris surplus. Sistem menghitung skor top-3 panti lalu <strong>otomatis memilih skor tertinggi</strong>, mencatat log <code>DELIVERED</code>, status menjadi <code>MATCHED</code>.</li>
+  <li><strong>Dashboard &amp; Peta GIS:</strong> pantau statistik, peta marker (MBG biru, Panti hijau, TPS merah), dan riwayat distribusi.</li>
+</ol>
+
+<h2>5. Parameter AI Matching (Weighted Scoring)</h2>
+<table><tr><th>Parameter</th><th>Bobot</th><th>Penjelasan</th></tr>
+<tr><td>Urgensi kedaluwarsa (expiry)</td><td>35%</td><td>Makin dekat kedaluwarsa &rarr; prioritas makin tinggi.</td></tr>
+<tr><td>Jarak (GIS/Haversine)</td><td>30%</td><td>Panti terdekat dari lokasi MBG mendapat skor lebih tinggi.</td></tr>
+<tr><td>Kebutuhan panti</td><td>20%</td><td>Kesesuaian jumlah porsi dengan kebutuhan panti.</td></tr>
+<tr><td>Kapasitas distribusi</td><td>15%</td><td>Kemampuan panti menampung porsi surplus.</td></tr>
+</table>
+
+<h2>6. Menu Aplikasi</h2>
+<table><tr><th>Menu</th><th>Fungsi</th></tr>
+<tr><td>Beranda</td><td>Ringkasan statistik, alur sistem, aktivitas terbaru.</td></tr>
+<tr><td>Donor MBG</td><td>Form input surplus &amp; daftar surplus (proses matching / status).</td></tr>
+<tr><td>AI Matching</td><td>Hitung &amp; tampilkan top-3 panti, keputusan otomatis.</td></tr>
+<tr><td>Panti Asuhan</td><td>Daftar panti (kapasitas, kebutuhan, koordinat) + tambah panti.</td></tr>
+<tr><td>TPS</td><td>Daftar TPS (koordinat) + tambah TPS.</td></tr>
+<tr><td>Dashboard</td><td>Peta GIS sebaran &amp; tabel riwayat distribusi (log).</td></tr></table>
+
+<h2>7. Data Seed Awal</h2>
+<ul>
+  <li><strong>3 MBG:</strong> MBG Dapur Pusat (-6.200,106.816), MBG Dapur Timur (-6.225,106.900), MBG Dapur Selatan (-6.260,106.810).</li>
+  <li><strong>5 Panti:</strong> Panti Harapan, Panti Kasih Ibu, Panti Bina Sejahtera, Panti Sinar Harapan, Panti Amanah (masing-masing punya kapasitas &amp; kebutuhan).</li>
+  <li><strong>3 TPS:</strong> TPS Pusat, TPS Timur, TPS Selatan.</li>
+</ul>
+
+<h2>8. Catatan Teknis</h2>
+<ul>
+  <li>Demo statis: HTML + CSS + JavaScript murni, tanpa backend/server.</li>
+  <li>Data disimpan di <strong>localStorage</strong> browser (perangkat &amp; browser yang sama). Hapus data browser = reset ke seed awal.</li>
+  <li>Repo juga menyertakan versi full-stack (FastAPI + React) beserta unit test AI matching &amp; kelayakan.</li>
+</ul>
+
+<div class="footer">FoodBridge AI &middot; Manual Book v1.0 &middot; https://github.com/naylaaurellia18-web/foodbridge-ai</div>
+</body></html>
