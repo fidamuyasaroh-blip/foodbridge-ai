@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge AI - Redistribusi Surplus Makanan MBG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AUTH -->
+  <div id="authPage" class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7.5 3 4 7.2 4 11.5c0 3.1 1.8 5.8 4.5 7.2V21h7v-2.3c2.7-1.4 4.5-4.1 4.5-7.2C20 7.2 16.5 3 12 3Z" fill="#A7F3D0"/><path d="M9 21h6M10 17c-1.7-.8-2.8-2.6-2.8-4.5 0-2.8 2.1-5 4.8-5s4.8 2.2 4.8 5c0 1.9-1.1 3.7-2.8 4.5" stroke="#166534" stroke-width="1.4" stroke-linecap="round"/><path d="M12 7v5l2.5 1.5" stroke="#166534" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="brand-name">FoodBridge <span>AI</span></p>
+          <p class="brand-tag">Redistribusi surplus makanan MBG</p>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="loginForm" id="tabLogin">Masuk</button>
+          <button class="auth-tab" data-tab="registerForm" id="tabRegister">Daftar</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <h2>Selamat datang kembali</h2>
+          <p class="auth-sub">Masuk untuk mengelola redistribusi surplus makanan.</p>
+          <label>Username
+            <input type="text" id="loginUsername" placeholder="contoh: admin" required />
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+          </label>
+          <div id="loginError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+          <div class="demo-box">
+            <span class="demo-badge">Akun demo</span>
+            <p><strong>admin</strong> / <strong>123456</strong> (Admin)</p>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Buat akun baru</h2>
+          <p class="auth-sub">Daftar sesuai peran Anda di ekosistem FoodBridge.</p>
+          <label>Nama lengkap
+            <input type="text" id="regName" placeholder="Nama lengkap" required />
+          </label>
+          <label>Username
+            <input type="text" id="regUsername" placeholder="Username (tanpa spasi)" required />
+          </label>
+          <label>Password
+            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required minlength="6" />
+          </label>
+          <label>Peran
+            <select id="regRole" required>
+              <option value="Donor MBG">Donor MBG</option>
+              <option value="Panti Asuhan">Panti Asuhan</option>
+              <option value="Petugas TPS">Petugas TPS</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+          <div id="registerError" class="form-error"></div>
+          <div id="registerSuccess" class="form-success"></div>
+          <button type="submit" class="btn btn-primary btn-full">Daftar</button>
+        </form>
+      </div>
+      <p class="auth-foot">Demo statis &middot; data tersimpan di browser (localStorage)</p>
+    </div>
+    <div class="auth-aside">
+      <div class="aside-inner">
+        <p class="aside-kicker">Mengapa FoodBridge?</p>
+        <h2>Makanan layak harus sampai ke yang membutuhkan.</h2>
+        <ul class="aside-points">
+          <li><span class="dot"></span><div><strong>Filter kelayakan</strong><p>Surplus dicek otomatis: layak disalurkan, tidak layak dibuang aman ke TPS.</p></div></li>
+          <li><span class="dot"></span><div><strong>AI Matching</strong><p>Skor berbobot: expiry, jarak GIS, kebutuhan, dan kapasitas panti.</p></div></li>
+          <li><span class="dot"></span><div><strong>Jejak transparan</strong><p>Setiap keputusan tercatat di log distribusi.</p></div></li>
+        </ul>
+        <div class="aside-stats">
+          <div><span class="aside-num" id="asideMbg">3</span><span>MBG</span></div>
+          <div><span class="aside-num" id="asidePanti">5</span><span>Panti</span></div>
+          <div><span class="aside-num" id="asideTps">3</span><span>TPS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appPage" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7.5 3 4 7.2 4 11.5c0 3.1 1.8 5.8 4.5 7.2V21h7v-2.3c2.7-1.4 4.5-4.1 4.5-7.2C20 7.2 16.5 3 12 3Z" fill="#A7F3D0"/><path d="M9 21h6M10 17c-1.7-.8-2.8-2.6-2.8-4.5 0-2.8 2.1-5 4.8-5s4.8 2.2 4.8 5c0 1.9-1.1 3.7-2.8 4.5" stroke="#166534" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <span class="brand-name">FoodBridge <span>AI</span></span>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-page="beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-page="donor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v8m-4-4h8"/><circle cx="12" cy="12" r="8"/></svg>
+          <span>Donor MBG</span>
+        </button>
+        <button class="nav-item" data-page="matching">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h4v4H7zM13 13h4v4h-4z"/><path d="M11 9h3a1 1 0 0 1 1 1v3M13 15h-3a1 1 0 0 1-1-1v-3"/></svg>
+          <span>AI Matching</span>
+        </button>
+        <button class="nav-item" data-page="panti">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
+          <span>Panti Asuhan</span>
+        </button>
+        <button class="nav-item" data-page="tps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+          <span>TPS</span>
+        </button>
+        <button class="nav-item" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M7 16V9m5 7V5m5 11v-7"/></svg>
+          <span>Dashboard</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">A</div>
+          <div class="user-meta">
+            <p class="user-name" id="userName">Admin</p>
+            <p class="user-role" id="userRole">Admin</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-full" id="btnLogout">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="page-kicker">FoodBridge AI</p>
+          <h1 class="page-title" id="pageTitle">Beranda</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="live-pill"><span class="live-dot"></span>Mode demo lokal</span>
+        </div>
+      </header>
+      <!-- BERANDA -->
+      <section class="page" id="page-beranda">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Program Makan Bergizi Gratis</p>
+            <h2>Selamatkan surplus, salurkan yang layak.</h2>
+            <p class="hero-lead">FoodBridge AI menghubungkan dapur MBG dengan panti asuhan melalui filter kelayakan dan AI Matching berbasis lokasi, urgensi kedaluwarsa, kebutuhan, serta kapasitas.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="goDonor">Input surplus makanan</button>
+              <button class="btn btn-outline" id="goDash">Lihat dashboard</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="flow-card">
+              <p class="flow-title">Alur sistem</p>
+              <div class="flow-steps">
+                <div class="flow-step"><span class="flow-num">1</span><div><strong>Input surplus MBG</strong><p>Nama, porsi, produksi, expiry, lokasi.</p></div></div>
+                <div class="flow-line"></div>
+                <div class="flow-step"><span class="flow-num">2</span><div><strong>Cek kelayakan</strong><p>Layak makan atau tidak layak.</p></div></div>
+                <div class="flow-line split"></div>
+                <div class="flow-branches">
+                  <div class="flow-branch ok"><strong>Layak</strong><p>AI Matching &rarr; panti terbaik</p></div>
+                  <div class="flow-branch bad"><strong>Tidak layak</strong><p>TPS terdekat (aman)</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7 10 17l-4-4"/></svg></div>
+            <div><p class="stat-label">Porsi layak tersalur</p><p class="stat-value" id="statLayak">0</p><p class="stat-note">ke panti asuhan</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg></div>
+            <div><p class="stat-label">Porsi ke TPS</p><p class="stat-value" id="statTps">0</p><p class="stat-note">tidak layak / kedaluwarsa</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></div>
+            <div><p class="stat-label">Panti terdaftar</p><p class="stat-value" id="statPanti">0</p><p class="stat-note">penerima manfaat</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><p class="stat-label">Titik TPS</p><p class="stat-value" id="statTpsCount">0</p><p class="stat-note">pembuangan aman</p></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Aktivitas terbaru</h3>
+              <p>Log distribusi terakhir yang tercatat sistem.</p>
+            </div>
+            <button class="btn btn-ghost" data-goto="dashboard">Lihat semua</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Waktu</th><th>Makanan</th><th>Porsi</th><th>Tujuan</th><th>Status</th></tr></thead>
+              <tbody id="recentLogsBody">
+                <tr><td colspan="5" class="empty-row">Belum ada aktivitas.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DONOR MBG -->
+      <section class="page hidden" id="page-donor">
+        <div class="page-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Input surplus makanan</h3>
+                <p>Catat surplus dari dapur MBG. Sistem akan menentukan kelayakan otomatis.</p>
+              </div>
+            </div>
+            <form id="surplusForm" class="form-grid">
+              <label>Sumber MBG
+                <select id="fMbg" required></select>
+              </label>
+              <label>Nama makanan
+                <input type="text" id="fFood" placeholder="Contoh: Nasi ayam sayur" required />
+              </label>
+              <label>Jumlah porsi
+                <input type="number" id="fPortions" min="1" value="20" required />
+              </label>
+              <label>Kondisi makanan
+                <select id="fCondition">
+                  <option value="Layak">Layak makan</option>
+                  <option value="Tidak Layak">Tidak layak</option>
+                </select>
+              </label>
+              <label>Waktu produksi
+                <input type="datetime-local" id="fProd" required />
+              </label>
+              <label>Waktu kedaluwarsa (expiry)
+                <input type="datetime-local" id="fExpiry" required />
+              </label>
+              <div class="form-full form-note" id="eligibilityHint">
+                <span class="note-icon">i</span>
+                <span>Jika kondisi <strong>Tidak Layak</strong> atau waktu kedaluwarsa sudah lewat, sistem otomatis mengarahkan ke TPS terdekat.</span>
+              </div>
+              <div class="form-full form-actions">
+                <button type="submit" class="btn btn-primary">Simpan surplus</button>
+                <span id="surplusMsg" class="inline-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daftar surplus</h3>
+                <p>Surplus layak bisa diproses ke AI Matching. Tidak layak otomatis ke TPS.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Makanan</th><th>MBG</th><th>Porsi</th><th>Expiry</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="surplusBody">
+                  <tr><td colspan="6" class="empty-row">Belum ada data surplus.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MATCHING -->
+      <section class="page hidden" id="page-matching">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>AI Matching — panti terbaik</h3>
+              <p>Pilih surplus layak, lalu hitung skor. Sistem memilih panti skor tertinggi secara otomatis.</p>
+            </div>
+          </div>
+          <div class="match-controls">
+            <label class="grow">Surplus layak (READY_TO_MATCH)
+              <select id="matchSurplusSelect">
+                <option value="">-- Pilih surplus layak --</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="btnRunMatch">Proses AI Matching</button>
+          </div>
+          <div id="matchContext" class="match-context hidden"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Hasil peringkat (Top 3)</h3>
+              <p>Bobot: Expiry 35% &middot; Jarak 30% &middot; Kebutuhan 20% &middot; Kapasitas 15%.</p>
+            </div>
+            <div id="matchDecision" class="decision-pill hidden"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Peringkat</th><th>Panti</th><th>Jarak</th><th>Expiry</th><th>Kebutuhan</th><th>Kapasitas</th><th>Skor total</th></tr></thead>
+              <tbody id="matchBody">
+                <tr><td colspan="7" class="empty-row">Belum ada perhitungan. Pilih surplus lalu klik "Proses AI Matching".</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTI -->
+      <section class="page hidden" id="page-panti">
+        <div class="page-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daftar panti asuhan</h3>
+                <p>Data penerima manfaat (lokasi, kapasitas, kebutuhan porsi).</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Nama</th><th>Kapasitas</th><th>Kebutuhan</th><th>Koordinat (Lat, Lon)</th></tr></thead>
+                <tbody id="pantiBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Tambah panti</h3>
+                <p>Tambahkan penerima baru ke sistem.</p>
+              </div>
+            </div>
+            <form id="pantiForm" class="form-grid single">
+              <label>Nama panti<input type="text" id="pName" required /></label>
+              <label>Alamat / area<input type="text" id="pAddr" placeholder="Wilayah" required /></label>
+              <div class="form-2">
+                <label>Latitude<input type="number" step="any" id="pLat" required /></label>
+                <label>Longitude<input type="number" step="any" id="pLon" required /></label>
+              </div>
+              <div class="form-2">
+                <label>Kapasitas (porsi)<input type="number" min="1" id="pCap" required /></label>
+                <label>Kebutuhan (porsi)<input type="number" min="1" id="pNeed" required /></label>
+              </div>
+              <button type="submit" class="btn btn-primary">Tambah panti</button>
+              <span id="pantiMsg" class="inline-msg"></span>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TPS -->
+      <section class="page hidden" id="page-tps">
+        <div class="page-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daftar TPS</h3>
+                <p>Titik pembuangan aman untuk surplus yang tidak layak konsumsi.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Nama</th><th>Wilayah</th><th>Koordinat (Lat, Lon)</th></tr></thead>
+                <tbody id="tpsBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Tambah TPS</h3>
+                <p>Daftarkan titik TPS baru.</p>
+              </div>
+            </div>
+            <form id="tpsForm" class="form-grid single">
+              <label>Nama TPS<input type="text" id="tName" required /></label>
+              <label>Wilayah<input type="text" id="tAddr" required /></label>
+              <div class="form-2">
+                <label>Latitude<input type="number" step="any" id="tLat" required /></label>
+                <label>Longitude<input type="number" step="any" id="tLon" required /></label>
+              </div>
+              <button type="submit" class="btn btn-primary">Tambah TPS</button>
+              <span id="tpsMsg" class="inline-msg"></span>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="page hidden" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7 10 17l-4-4"/></svg></div><div><p class="stat-label">Porsi layak tersalur</p><p class="stat-value" id="dLayak">0</p><p class="stat-note">status MATCHED/DELIVERED</p></div></div>
+          <div class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/></svg></div><div><p class="stat-label">Porsi ke TPS</p><p class="stat-value" id="dTps">0</p><p class="stat-note">DISPOSED_TO_TPS</p></div></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></div><div><p class="stat-label">Jumlah panti</p><p class="stat-value" id="dPanti">0</p><p class="stat-note">terdaftar</p></div></div>
+          <div class="stat-card"><div class="stat-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><p class="stat-label">Jumlah TPS</p><p class="stat-value" id="dTpsCount">0</p><p class="stat-note">titik buang</p></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Peta distribusi GIS</h3>
+              <p>Marker: <span class="legend blue">MBG</span> <span class="legend green">Panti</span> <span class="legend red">TPS</span>. Klik marker untuk detail.</p>
+            </div>
+          </div>
+          <div id="map" class="map"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Riwayat distribusi</h3>
+              <p>Semua keputusan penyaluran (layak &rarr; panti, tidak layak &rarr; TPS).</p>
+            </div>
+            <button class="btn btn-ghost" id="btnClearLogs">Bersihkan log</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Waktu</th><th>Makanan</th><th>Porsi</th><th>Sumber MBG</th><th>Tujuan</th><th>Jarak</th><th>Status</th></tr></thead>
+              <tbody id="logsBody">
+                <tr><td colspan="7" class="empty-row">Belum ada riwayat distribusi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">FoodBridge AI &middot; demo statis (HTML/CSS/JS) &middot; data di localStorage &middot; peta oleh Leaflet + OpenStreetMap</footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
