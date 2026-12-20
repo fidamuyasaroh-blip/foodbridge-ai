@@ -6,8 +6,4 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DB_PATH
-        value: /data/foodbridge.db
-    disk:
-      name: foodbridge-data
-      mountPath: /data
-      sizeGB: 1
+        value: foodbridge.db
