@@ -10,3 +10,4 @@ backend/_test.db
 frontend/.env.production
 .DS_Store
 .vercel
+.vercel/

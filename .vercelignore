@@ -1,0 +1,10 @@
+.git
+frontend/node_modules
+backend/foodbridge.db
+backend/*.db
+__pycache__
+*.pyc
+.venv
+tests
+website-statis
+Manual-Book-FoodBridge-AI.pdf

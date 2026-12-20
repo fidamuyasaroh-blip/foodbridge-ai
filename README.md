@@ -66,6 +66,8 @@ npm run dev
 ## Deploy (Production)
 
 ### Opsi Vercel (direkomendasikan)
+Demo live: https://foodbridge-ai-azure.vercel.app
+
 Repo ini sudah punya `vercel.json` + `api/index.py`:
 - Frontend static di-build otomatis (`frontend/dist`)
 - API FastAPI jalan sebagai serverless function di `/api/*`
