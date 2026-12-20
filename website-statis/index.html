@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FoodBridge AI - Redistribusi Surplus Makanan MBG</title>
+  <title>FoodBridge AI - Redistribusi Surplus Makanan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
         </div>
         <div>
           <p class="brand-name">FoodBridge <span>AI</span></p>
-          <p class="brand-tag">Redistribusi surplus makanan MBG</p>
+          <p class="brand-tag">Redistribusi surplus makanan</p>
         </div>
       </div>
 
@@ -32,7 +32,7 @@
 
         <form id="loginForm" class="auth-form">
           <h2>Selamat datang kembali</h2>
-          <p class="auth-sub">Masuk untuk mengelola redistribusi surplus makanan.</p>
+          <p class="auth-sub">Masuk untuk mengelola redistribusi surplus makanan dari hotel, restoran, dan retail.</p>
           <label>Username
             <input type="text" id="loginUsername" placeholder="contoh: admin" required />
           </label>
@@ -61,7 +61,7 @@
           </label>
           <label>Peran
             <select id="regRole" required>
-              <option value="Donor MBG">Donor MBG</option>
+              <option value="Donor (Hotel/Restoran/Retail)">Donor (Hotel/Restoran/Retail)</option>
               <option value="Panti Asuhan">Panti Asuhan</option>
               <option value="Petugas TPS">Petugas TPS</option>
               <option value="Admin">Admin</option>
@@ -84,7 +84,7 @@
           <li><span class="dot"></span><div><strong>Jejak transparan</strong><p>Setiap keputusan tercatat di log distribusi.</p></div></li>
         </ul>
         <div class="aside-stats">
-          <div><span class="aside-num" id="asideMbg">3</span><span>MBG</span></div>
+          <div><span class="aside-num" id="asideMbg">3</span><span>Donor</span></div>
           <div><span class="aside-num" id="asidePanti">5</span><span>Panti</span></div>
           <div><span class="aside-num" id="asideTps">3</span><span>TPS</span></div>
         </div>
@@ -102,7 +102,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-name">FoodBridge <span>AI</span></span>
-          <span class="brand-tag">AI Routing Surplus MBG</span>
+          <span class="brand-tag">AI Routing Surplus Makanan</span>
         </div>
       </div>
       <div class="nav-label">Navigasi</div>
@@ -154,7 +154,7 @@
           <div class="hero-copy">
             <p class="eyebrow">Program Makan Bergizi Gratis</p>
             <h2>Selamatkan surplus, salurkan yang layak.</h2>
-            <p class="hero-lead">FoodBridge AI menghubungkan dapur MBG dengan panti asuhan melalui filter kelayakan dan AI Matching berbasis lokasi, urgensi kedaluwarsa, kebutuhan, serta kapasitas.</p>
+            <p class="hero-lead">FoodBridge AI menghubungkan surplus makanan dari hotel, restoran, atau retail dengan pihak yang membutuhkan melalui filter kelayakan dan AI Matching berbasis lokasi, urgensi kedaluwarsa, kebutuhan, serta kapasitas distribusi.</p>
             <div class="hero-actions">
               <button class="btn btn-primary" id="goDonor">Input surplus makanan</button>
               <button class="btn btn-outline" id="goDash">Lihat dashboard</button>
@@ -164,7 +164,7 @@
             <div class="flow-card">
               <p class="flow-title">Alur sistem</p>
               <div class="flow-steps">
-                <div class="flow-step"><span class="flow-num">1</span><div><strong>Input surplus MBG</strong><p>Nama, porsi, produksi, expiry, lokasi.</p></div></div>
+                <div class="flow-step"><span class="flow-num">1</span><div><strong>Input surplus makanan</strong><p>Nama, porsi, produksi, expiry, lokasi donor.</p></div></div>
                 <div class="flow-line"></div>
                 <div class="flow-step"><span class="flow-num">2</span><div><strong>Cek kelayakan</strong><p>Layak makan atau tidak layak.</p></div></div>
                 <div class="flow-line split"></div>
@@ -215,18 +215,18 @@
         </div>
       </section>
 
-      <!-- DONOR MBG -->
+      <!-- DONOR -->
       <section class="page hidden" id="page-donor">
         <div class="page-grid">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h3>Input surplus makanan</h3>
-                <p>Catat surplus dari dapur MBG. Sistem akan menentukan kelayakan otomatis.</p>
+                <p>Catat surplus dari hotel, restoran, atau retail. Sistem akan menentukan kelayakan otomatis.</p>
               </div>
             </div>
             <form id="surplusForm" class="form-grid">
-              <label>Sumber MBG
+              <label>Sumber Donor (Hotel/Restoran/Retail)
                 <select id="fMbg" required></select>
               </label>
               <label>Nama makanan
@@ -267,7 +267,7 @@
             </div>
             <div class="table-wrap">
               <table class="table">
-                <thead><tr><th>Makanan</th><th>MBG</th><th>Porsi</th><th>Expiry</th><th>Status</th><th>Aksi</th></tr></thead>
+                <thead><tr><th>Makanan</th><th>Donor</th><th>Porsi</th><th>Expiry</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody id="surplusBody">
                   <tr><td colspan="6" class="empty-row">Belum ada data surplus.</td></tr>
                 </tbody>
@@ -413,7 +413,7 @@
           </div>
           <div class="table-wrap">
             <table class="table">
-              <thead><tr><th>Waktu</th><th>Makanan</th><th>Porsi</th><th>Sumber MBG</th><th>Tujuan</th><th>Jarak</th><th>Status</th></tr></thead>
+              <thead><tr><th>Waktu</th><th>Makanan</th><th>Porsi</th><th>Sumber Donor</th><th>Tujuan</th><th>Jarak</th><th>Status</th></tr></thead>
               <tbody id="logsBody">
                 <tr><td colspan="7" class="empty-row">Belum ada riwayat distribusi.</td></tr>
               </tbody>
@@ -428,7 +428,7 @@
           <div class="panel-head">
             <div>
               <h3>Peta GIS</h3>
-              <p>Sebaran donor MBG, panti asuhan, TPS, dan titik surplus makanan.</p>
+              <p>Sebaran donor (hotel/restoran/retail), panti asuhan, TPS, dan titik surplus makanan.</p>
             </div>
           </div>
           <div class="map-panel">
@@ -438,7 +438,7 @@
               <span class="lg-open">Legenda</span><span class="lg-close">Tutup</span>
             </label>
             <div class="map-legend">
-              <span class="legend-item"><span class="dot dot-mbg"></span> Donor MBG</span>
+              <span class="legend-item"><span class="dot dot-mbg"></span> Donor</span>
               <span class="legend-item"><span class="dot dot-panti"></span> Panti Asuhan</span>
               <span class="legend-item"><span class="dot dot-tps"></span> TPS</span>
             </div>

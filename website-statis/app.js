@@ -20,9 +20,9 @@
   // ---------- SEED ----------
   const SEED = {
     mbg: [
-      { id: 'mbg1', name: 'Dapur MBG Matraman (contoh)', lat: -6.2006, lon: 106.8616, area: 'Matraman, Jakarta Timur' },
-      { id: 'mbg2', name: 'Dapur MBG Cakung (contoh)',   lat: -6.1850, lon: 106.9420, area: 'Cakung, Jakarta Timur' },
-      { id: 'mbg3', name: 'Dapur MBG Kebon Pala (contoh)', lat: -6.2595, lon: 106.8780, area: 'Makasar, Jakarta Timur' },
+      { id: 'mbg1', name: 'Hotel Gran Melia (contoh donor)', lat: -6.2006, lon: 106.8456, area: 'Kuningan, Jakarta (contoh)' },
+      { id: 'mbg2', name: 'Restoran Sederhana Matraman (contoh donor)', lat: -6.2006, lon: 106.8616, area: 'Matraman, Jakarta Timur' },
+      { id: 'mbg3', name: 'Supermarket Retail Cakung (contoh donor)', lat: -6.1850, lon: 106.9420, area: 'Cakung, Jakarta Timur' },
     ],
     panti: [
       { id: 'p1', name: 'Panti Istana Yatim YDKJT (Cakung)', lat: -6.176129, lon: 106.962438, capacity: 120, need: 60, area: 'Jl. Tambun Rengas, Cakung Timur (Jakarta Timur)' },
@@ -210,7 +210,7 @@
   // ---------- SURPLUS / KELAYAKAN ----------
   function addSurplus(data) {
     const mbg = load(K.mbg, []).find(m => m.id === data.mbgId);
-    if (!mbg) { toast('Sumber MBG tidak ditemukan.', 'err'); return; }
+    if (!mbg) { toast('Sumber donor tidak ditemukan.', 'err'); return; }
 
     const expiry = new Date(data.expiry);
     const prod = new Date(data.production);
@@ -711,7 +711,7 @@
 
     mbg.forEach(m => {
       L.marker([m.lat, m.lon], { icon: pinIcon('mbg', 'M') })
-        .bindPopup(`<b>${esc(m.name)}</b><br>Donor MBG<br><span class="muted">${esc(m.area||'')}</span><br><span class="mono">${m.lat}, ${m.lon}</span>`)
+        .bindPopup(`<b>${esc(m.name)}</b><br>Donor (Hotel/Restoran/Retail)<br><span class="muted">${esc(m.area||'')}</span><br><span class="mono">${m.lat}, ${m.lon}</span>`)
         .addTo(markersLayer);
     });
     panti.forEach(p => {
