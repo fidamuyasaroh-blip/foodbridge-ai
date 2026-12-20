@@ -408,11 +408,22 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3>Peta distribusi GIS</h3>
-              <p>Marker: <span class="legend blue">MBG</span> <span class="legend green">Panti</span> <span class="legend red">TPS</span>. Klik marker untuk detail.</p>
+              <h3>Peta GIS</h3>
+              <p>Sebaran donor MBG, panti asuhan, TPS, dan titik surplus makanan.</p>
             </div>
           </div>
-          <div id="map" class="map"></div>
+          <div class="map-panel">
+            <div class="map-canvas" id="map"></div>
+            <input type="checkbox" id="legendToggle" class="legend-toggle-input" />
+            <label for="legendToggle" class="legend-toggle-btn">
+              <span class="lg-open">Legenda</span><span class="lg-close">Tutup</span>
+            </label>
+            <div class="map-legend">
+              <span class="legend-item"><span class="dot dot-mbg"></span> Donor MBG</span>
+              <span class="legend-item"><span class="dot dot-panti"></span> Panti Asuhan</span>
+              <span class="legend-item"><span class="dot dot-tps"></span> TPS</span>
+            </div>
+          </div>
         </div>
 
         <div class="panel">

@@ -617,7 +617,7 @@
     $('fProd').value = toLocalInput(prod);
     $('fExpiry').value = toLocalInput(exp);
   }
-  // ---------- MAP (Leaflet) ----------
+  // ---------- MAP (Leaflet) - disamakan gaya EcoMatch ----------
   let map = null;
   let markersLayer = null;
 
@@ -632,15 +632,15 @@
     refreshMapMarkers();
   }
 
-  function markerIcon(color) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="40" viewBox="0 0 28 40"><path d="M14 0C6.3 0 0 6.3 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.3 21.7 0 14 0z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="14" cy="14" r="5.5" fill="#fff" fill-opacity="0.95"/></svg>`;
-    return L.divIcon({ html: svg, className: 'fb-marker', iconSize: [28,40], iconAnchor:[14,40], popupAnchor:[0,-36] });
+  function pinIcon(kind, glyph) {
+    return L.divIcon({
+      className: '',
+      html: `<div class="em-marker ${kind}"><span>${glyph}</span></div>`,
+      iconSize: [30, 30],
+      iconAnchor: [15, 30],
+      popupAnchor: [0, -28],
+    });
   }
-  const icons = {
-    mbg: markerIcon('#2563eb'),
-    panti: markerIcon('#16a34a'),
-    tps: markerIcon('#dc2626'),
-  };
 
   function refreshMapMarkers() {
     if (!map || !markersLayer) return;
@@ -650,30 +650,28 @@
     const tps = load(K.tps, []);
 
     mbg.forEach(m => {
-      L.marker([m.lat, m.lon], { icon: icons.mbg })
-        .bindPopup(`<strong>${esc(m.name)}</strong><br/><span class="muted">MBG Donor</span><br/>${esc(m.area||'')}<br/><span class="mono">${m.lat}, ${m.lon}</span>`)
+      L.marker([m.lat, m.lon], { icon: pinIcon('mbg', 'M') })
+        .bindPopup(`<b>${esc(m.name)}</b><br>Donor MBG<br><span class="muted">${esc(m.area||'')}</span><br><span class="mono">${m.lat}, ${m.lon}</span>`)
         .addTo(markersLayer);
     });
     panti.forEach(p => {
-      L.marker([p.lat, p.lon], { icon: icons.panti })
-        .bindPopup(`<strong>${esc(p.name)}</strong><br/><span class="muted">Panti Asuhan</span><br/>Kapasitas: ${p.capacity} porsi<br/>Kebutuhan: ${p.need} porsi<br/><span class="mono">${p.lat}, ${p.lon}</span>`)
+      L.marker([p.lat, p.lon], { icon: pinIcon('panti', 'P') })
+        .bindPopup(`<b>${esc(p.name)}</b><br>Panti Asuhan<br><span class="muted">${esc(p.area||'')}</span><br>Kapasitas: ${p.capacity} porsi · Kebutuhan: ${p.need} porsi`)
         .addTo(markersLayer);
     });
     tps.forEach(t => {
-      L.marker([t.lat, t.lon], { icon: icons.tps })
-        .bindPopup(`<strong>${esc(t.name)}</strong><br/><span class="muted">TPS</span><br/>${esc(t.area||'')}<br/><span class="mono">${t.lat}, ${t.lon}</span>`)
+      L.marker([t.lat, t.lon], { icon: pinIcon('tps', 'T') })
+        .bindPopup(`<b>${esc(t.name)}</b><br>TPS<br><span class="muted">${esc(t.area||'')}</span><br><span class="mono">${t.lat}, ${t.lon}</span>`)
         .addTo(markersLayer);
     });
 
-    // fit bounds
     const pts = [...mbg, ...panti, ...tps].map(x => [x.lat, x.lon]);
     if (pts.length) map.fitBounds(pts, { padding: [30,30], maxZoom: 13 });
   }
 
   function renderMap() {
     initMap();
-    // leaflet needs size invalidation when container was hidden
-    setTimeout(() => { if (map) { map.invalidateSize(); refreshMapMarkers(); } }, 60);
+    setTimeout(() => { if (map) { map.invalidateSize(); refreshMapMarkers(); } }, 80);
   }
 
   // ---------- INIT ----------
