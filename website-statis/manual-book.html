@@ -1,87 +1,166 @@
-﻿<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual Book - FoodBridge AI</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;color:#1a2e22;margin:40px 48px;line-height:1.6;font-size:12.5px}
-h1{color:#166534;font-size:26px;margin-bottom:2px} .sub{color:#5f7468;margin-top:0;margin-bottom:24px}
-h2{color:#166534;font-size:16px;border-bottom:2px solid #dcfce7;padding-bottom:6px;margin-top:26px}
-h3{font-size:13.5px;color:#1a2e22;margin-bottom:4px}
-.box{background:#f0fdf4;border:1px solid #bfe4cc;border-radius:8px;padding:12px 16px;margin:10px 0}
-.bad{background:#fef2f2;border-color:#f2d6d3}
-ol,ul{margin:6px 0 10px 20px} li{margin-bottom:4px}
-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12px}
-th,td{border:1px solid #d6e5dc;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#f0faf4;color:#166534}
-code{background:#f3f5f4;padding:1px 5px;border-radius:4px;font-size:11.5px}
-.cover{margin-bottom:10px}
-.footer{margin-top:30px;font-size:11px;color:#7a8d84;border-top:1px solid #e3ebe6;padding-top:10px}
-</style></head><body>
-<div class="cover">
-  <h1>FoodBridge AI</h1>
-  <p class="sub">Manual Book Aplikasi &middot; Sistem Redistribusi Surplus Makanan MBG Berbasis GIS &amp; AI Matching</p>
-  <div class="box"><strong>URL Aplikasi (demo):</strong> https://naylaaurellia18-web.github.io/foodbridge-ai/<br>
-  <strong>Repository:</strong> https://github.com/naylaaurellia18-web/foodbridge-ai<br>
-  <strong>Versi:</strong> 1.0 (Demo Statis) &middot; <strong>Tanggal:</strong> 2026</div>
-</div>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  :root{--g:#1f7a45;--g2:#2f9a5a;--ink:#1f2d27;--muted:#5a6e66;--line:#dbe6e0;--soft:#f4faf7;}
+  *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;margin:0;font-size:11.5pt;}
+  .cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:10px 6px 20px;border-bottom:4px solid var(--g);page-break-after:always;}
+  .badge{display:inline-block;background:#e8f5ee;color:var(--g);font-weight:700;font-size:10pt;padding:6px 12px;border-radius:999px;letter-spacing:.3px;margin-bottom:18px}
+  h1{font-size:30pt;line-height:1.15;margin:0 0 10px;color:#183f2d} h1 span{color:var(--g2)}
+  .sub{font-size:13pt;color:var(--muted);margin:0 0 28px;max-width:640px}
+  .meta{display:grid;grid-template-columns:180px 1fr;gap:8px 14px;max-width:640px;font-size:10.5pt;margin-top:10px}
+  .meta .k{color:var(--muted);font-weight:700}.meta .v{color:var(--ink);word-break:break-word}
+  .meta a{color:#1a6a9a;text-decoration:none}
+  .footer-cover{margin-top:40px;font-size:9.5pt;color:#7a8a84}
+  h2{color:#183f2d;font-size:15pt;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid #dfeee7}
+  h3{color:#245a3f;font-size:12pt;margin:16px 0 6px}
+  p{margin:7px 0} ul,ol{margin:6px 0 10px 20px} li{margin:4px 0}
+  .box{background:var(--soft);border:1px solid #d6e9df;border-left:5px solid var(--g2);padding:10px 14px;border-radius:6px;margin:10px 0}
+  .warn{background:#fffaf0;border:1px solid #f2e3b8;border-left:5px solid #e0a82e;padding:10px 14px;border-radius:6px;margin:10px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:10.2pt}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#eef7f2;color:#1e4d37} tr:nth-child(even){background:#fbfefd}
+  code{background:#f1f5f3;padding:1px 5px;border-radius:4px;font-size:10pt}
+  .shot{border:1px dashed #9bb8a9;background:#f7fbf9;color:#6a7e75;padding:18px 14px;border-radius:8px;margin:10px 0 16px;font-size:10pt}
+  .shot b{color:#2f6a50}
+  .small{font-size:9.8pt;color:var(--muted)}
+  .toc a{color:#1e5f3d;text-decoration:none}
+  .pagebreak{page-break-before:always}
+</style>
+</head>
+<body>
 
-<h2>1. Tentang Aplikasi</h2>
-<p>FoodBridge AI adalah sistem untuk menyelamatkan surplus makanan dari dapur MBG (Makan Bergizi Gratis). Aplikasi menyaring kelayakan makanan, lalu menyalurkan makanan <em>layak</em> ke panti asuhan terbaik menggunakan AI Matching berbasis GIS, atau mengarahkan makanan <em>tidak layak</em> ke TPS terdekat. Seluruh keputusan tercatat pada log distribusi.</p>
+<section class="cover">
+  <div><span class="badge">MANUAL BOOK APLIKASI ? DEMO STATIS</span></div>
+  <h1>FoodBridge <span>AI</span></h1>
+  <p class="sub">Manual Book Aplikasi &middot; Sistem Redistribusi Surplus Makanan Berbasis GIS &amp; AI Matching</p>
+  <div class="meta">
+    <div class="k">URL Aplikasi (demo)</div><div class="v"><a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">https://naylaaurellia18-web.github.io/foodbridge-ai/</a></div>
+    <div class="k">Repository</div><div class="v"><a href="https://github.com/naylaaurellia18-web/foodbridge-ai">https://github.com/naylaaurellia18-web/foodbridge-ai</a></div>
+    <div class="k">Versi</div><div class="v">1.1 (Demo Statis) &middot; 2026</div>
+    <div class="k">Platform</div><div class="v">Web (responsif/mobile-friendly) &middot; HTML + CSS + JavaScript (localStorage)</div>
+  </div>
+  <div class="footer-cover">FoodBridge AI &mdash; menyelamatkan surplus makanan agar sampai ke yang membutuhkan.</div>
+</section>
 
-<h2>2. Cara Membuka Aplikasi</h2>
-<ul>
-  <li><strong>Online (disarankan):</strong> buka <code>https://naylaaurellia18-web.github.io/foodbridge-ai/</code> di browser (Chrome/Edge).</li>
-  <li><strong>Offline (tanpa server):</strong> unduh/clone repo, lalu klik 2x file <code>website-statis/index.html</code>.</li>
-</ul>
-<p><em>Catatan:</em> peta GIS (Leaflet/OpenStreetMap) memerlukan koneksi internet untuk memuat tile peta. Fitur data, login, dan AI Matching tetap berjalan tanpa internet.</p>
-
-<h2>3. Akun Demo</h2>
-<table><tr><th>Username</th><th>Password</th><th>Peran</th></tr>
-<tr><td>admin</td><td>123456</td><td>Admin</td></tr></table>
-<p>Pengguna baru dapat mendaftar melalui tab <strong>Daftar</strong> (peran: Donor MBG / Panti Asuhan / Petugas TPS / Admin). Data akun tersimpan di <em>localStorage</em> browser.</p>
-
-<h2>4. Alur Penggunaan (End-to-End)</h2>
-<ol>
-  <li><strong>Login</strong> &rarr; masuk ke Beranda (lihat statistik &amp; alur sistem).</li>
-  <li><strong>Donor MBG &rarr; Input Surplus:</strong> pilih sumber MBG, isi nama makanan, porsi, waktu produksi, expiry, dan kondisi (Layak/Tidak Layak), lalu klik <em>Simpan Surplus</em>.</li>
-  <li><strong>Filter kelayakan otomatis:</strong>
-    <ul>
-      <li><span style="color:#166534;font-weight:700">LAYAK</span> (belum kedaluwarsa &amp; kondisi layak) &rarr; status <code>READY_TO_MATCH</code>, lanjut ke AI Matching.</li>
-      <li><span style="color:#c03a2e;font-weight:700">TIDAK LAYAK</span> (kondisi tidak layak / expiry lewat) &rarr; sistem otomatis cari TPS terdekat (Haversine) dan catat log <code>DISPOSED_TO_TPS</code>.</li>
-    </ul>
-  </li>
-  <li><strong>AI Matching (surplus layak):</strong> buka menu <em>AI Matching</em> atau klik tombol <em>Proses AI Matching</em> pada baris surplus. Sistem menghitung skor top-3 panti lalu <strong>otomatis memilih skor tertinggi</strong>, mencatat log <code>DELIVERED</code>, status menjadi <code>MATCHED</code>.</li>
-  <li><strong>Dashboard &amp; Peta GIS:</strong> pantau statistik, peta marker (MBG biru, Panti hijau, TPS merah), dan riwayat distribusi.</li>
+<h2>Daftar Isi</h2>
+<ol class="toc">
+  <li><a href="#s1">Tentang Aplikasi</a></li>
+  <li><a href="#s2">Cara Membuka Aplikasi</a></li>
+  <li><a href="#s3">Akun Demo</a></li>
+  <li><a href="#s4">Alur Penggunaan (End-to-End)</a></li>
+  <li><a href="#s5">Parameter AI Matching (Weighted Scoring)</a></li>
+  <li><a href="#s6">Menu Aplikasi</a></li>
+  <li><a href="#s7">Data Seed Awal</a></li>
+  <li><a href="#s8">Tangkapan Layar Antarmuka (Screenshot)</a></li>
+  <li><a href="#s9">Troubleshooting / FAQ</a></li>
+  <li><a href="#s10">Catatan Teknis</a></li>
 </ol>
 
-<h2>5. Parameter AI Matching (Weighted Scoring)</h2>
-<table><tr><th>Parameter</th><th>Bobot</th><th>Penjelasan</th></tr>
-<tr><td>Urgensi kedaluwarsa (expiry)</td><td>35%</td><td>Makin dekat kedaluwarsa &rarr; prioritas makin tinggi.</td></tr>
-<tr><td>Jarak (GIS/Haversine)</td><td>30%</td><td>Panti terdekat dari lokasi MBG mendapat skor lebih tinggi.</td></tr>
-<tr><td>Kebutuhan panti</td><td>20%</td><td>Kesesuaian jumlah porsi dengan kebutuhan panti.</td></tr>
-<tr><td>Kapasitas distribusi</td><td>15%</td><td>Kemampuan panti menampung porsi surplus.</td></tr>
+<h2 id="s1">1. Tentang Aplikasi</h2>
+<p>FoodBridge AI adalah aplikasi web yang menghubungkan <strong>surplus makanan dari hotel, restoran, atau retail</strong> dengan pihak yang membutuhkan secara cepat. Sistem mengecek kelayakan pangan (layak/tidak layak &amp; kedaluwarsa): jika tidak layak/expired, surplus otomatis dialihkan ke <strong>TPS terdekat</strong> (perhitungan jarak Haversine/GIS). Jika layak, <strong>AI Matching</strong> memberi skor dan memilih penerima (panti asuhan) terbaik berdasarkan bobot urgensi kedaluwarsa, jarak, kebutuhan, dan kapasitas distribusi. Seluruh keputusan tercatat pada log distribusi yang transparan.</p>
+<div class="box"><strong>Fitur utama:</strong> login/register per peran, filter kelayakan otomatis, AI Matching (top-3 + auto pilih), Peta GIS (Leaflet/OpenStreetMap), kelola data donor/panti/TPS, notifikasi, ganti kata sandi, dan riwayat log distribusi.</div>
+
+<h2 id="s2">2. Cara Membuka Aplikasi</h2>
+<ul>
+  <li><strong>Online (disarankan):</strong> buka <a href="https://naylaaurellia18-web.github.io/foodbridge-ai/">https://naylaaurellia18-web.github.io/foodbridge-ai/</a> di browser (Chrome/Edge).</li>
+  <li><strong>Offline (tanpa server):</strong> unduh/clone repo, lalu klik 2x file <code>website-statis/index.html</code>.</li>
+</ul>
+<div class="warn"><strong>Catatan:</strong> peta GIS (Leaflet/OpenStreetMap) memerlukan koneksi internet untuk memuat tile peta. Fitur data, login, dan AI Matching tetap berjalan tanpa internet.</div>
+
+<h2 id="s3">3. Akun Demo</h2>
+<table>
+  <tr><th>Username</th><th>Password</th><th>Peran</th></tr>
+  <tr><td><code>admin</code></td><td><code>123456</code></td><td>Admin</td></tr>
 </table>
+<p>Pengguna baru dapat mendaftar melalui tab <strong>Daftar</strong> (peran: Donor (Hotel/Restoran/Retail) / Panti Asuhan / Petugas TPS / Admin). Data akun tersimpan di <em>localStorage</em> browser.</p>
 
-<h2>6. Menu Aplikasi</h2>
-<table><tr><th>Menu</th><th>Fungsi</th></tr>
-<tr><td>Beranda</td><td>Ringkasan statistik, alur sistem, aktivitas terbaru.</td></tr>
-<tr><td>Donor MBG</td><td>Form input surplus &amp; daftar surplus (proses matching / status).</td></tr>
-<tr><td>AI Matching</td><td>Hitung &amp; tampilkan top-3 panti, keputusan otomatis.</td></tr>
-<tr><td>Panti Asuhan</td><td>Daftar panti (kapasitas, kebutuhan, koordinat) + tambah panti.</td></tr>
-<tr><td>TPS</td><td>Daftar TPS (koordinat) + tambah TPS.</td></tr>
-<tr><td>Dashboard</td><td>Peta GIS sebaran &amp; tabel riwayat distribusi (log).</td></tr></table>
+<h2 id="s4">4. Alur Penggunaan (End-to-End)</h2>
+<ol>
+  <li><strong>Login</strong> &rarr; masuk ke Beranda (lihat statistik &amp; alur sistem).</li>
+  <li><strong>Catat Surplus</strong> (menu Donor): pilih sumber donor (hotel/restoran/retail), isi nama makanan, porsi, waktu produksi, expiry, dan kondisi (Layak/Tidak Layak), lalu klik <em>Simpan Surplus</em>.</li>
+  <li><strong>Filter kelayakan otomatis:</strong>
+    <ul>
+      <li><strong>LAYAK</strong> (belum kedaluwarsa &amp; kondisi layak) &rarr; status <code>READY_TO_MATCH</code>, lanjut ke AI Matching.</li>
+      <li><strong>TIDAK LAYAK</strong> (kondisi tidak layak / expiry lewat) &rarr; sistem otomatis cari TPS terdekat (Haversine) dan catat log <code>DISPOSED_TO_TPS</code>.</li>
+    </ul>
+  </li>
+  <li><strong>AI Matching</strong> (surplus layak): buka menu AI Matching atau klik tombol <em>Proses AI Matching</em> pada baris surplus. Sistem menghitung skor top-3 panti lalu otomatis memilih skor tertinggi, mencatat log <code>DELIVERED</code>, status menjadi <code>MATCHED</code>.</li>
+  <li><strong>Peta GIS &amp; Riwayat</strong>: pantau sebaran marker di Peta GIS (Donor, Panti, TPS) dan lihat riwayat distribusi pada menu Riwayat Log / Notifikasi.</li>
+</ol>
 
-<h2>7. Data Seed Awal</h2>
+<h2 id="s5">5. Parameter AI Matching (Weighted Scoring)</h2>
+<p>AI menentukan penerima terbaik berdasarkan skor berbobot berikut:</p>
+<table>
+  <tr><th>Parameter</th><th>Bobot</th><th>Penjelasan</th></tr>
+  <tr><td>Urgensi kedaluwarsa (expiry)</td><td>35%</td><td>Makin dekat kedaluwarsa &rarr; prioritas makin tinggi.</td></tr>
+  <tr><td>Jarak (GIS/Haversine)</td><td>30%</td><td>Panti terdekat dari lokasi donor mendapat skor lebih tinggi.</td></tr>
+  <tr><td>Kebutuhan panti</td><td>20%</td><td>Kesesuaian jumlah porsi dengan kebutuhan panti.</td></tr>
+  <tr><td>Kapasitas distribusi</td><td>15%</td><td>Kemampuan panti menampung porsi surplus.</td></tr>
+</table>
+<p class="small">Rumus: <code>total = (expiry &times; 0.35) + (jarak &times; 0.30) + (kebutuhan &times; 0.20) + (kapasitas &times; 0.15)</code>. Sistem menampilkan top-3 dan otomatis memilih skor tertinggi.</p>
+
+<h2 id="s6">6. Menu Aplikasi</h2>
+<table>
+  <tr><th>Menu</th><th>Fungsi</th></tr>
+  <tr><td>Beranda</td><td>Ringkasan statistik, alur sistem, aktivitas terbaru.</td></tr>
+  <tr><td>Peta GIS</td><td>Peta sebaran marker Donor (hotel/resto/retail), Panti Asuhan, dan TPS (Leaflet/OSM) + legenda.</td></tr>
+  <tr><td>Catat Surplus</td><td>Form input surplus &amp; daftar surplus (proses matching / status).</td></tr>
+  <tr><td>AI Matching</td><td>Hitung &amp; tampilkan top-3 panti, keputusan otomatis.</td></tr>
+  <tr><td>Panti Asuhan</td><td>Daftar panti (kapasitas, kebutuhan, koordinat) + tambah panti.</td></tr>
+  <tr><td>TPS</td><td>Daftar TPS (koordinat) + tambah TPS.</td></tr>
+  <tr><td>Riwayat Log</td><td>Tabel riwayat distribusi (log keputusan).</td></tr>
+  <tr><td>Notifikasi</td><td>Notifikasi aktivitas (surplus dialihkan ke TPS / hasil AI matching) &amp; tandai dibaca.</td></tr>
+  <tr><td>Ganti Sandi</td><td>Ubah kata sandi akun.</td></tr>
+</table>
+<p class="small">Tampilan mobile: menu tersedia lewat tombol hamburger (sidebar) dan bottom-nav.</p>
+
+<h2 id="s7">7. Data Seed Awal</h2>
 <ul>
-  <li><strong>3 MBG:</strong> MBG Dapur Pusat (-6.200,106.816), MBG Dapur Timur (-6.225,106.900), MBG Dapur Selatan (-6.260,106.810).</li>
-  <li><strong>5 Panti:</strong> Panti Harapan, Panti Kasih Ibu, Panti Bina Sejahtera, Panti Sinar Harapan, Panti Amanah (masing-masing punya kapasitas &amp; kebutuhan).</li>
-  <li><strong>3 TPS:</strong> TPS Pusat, TPS Timur, TPS Selatan.</li>
+  <li><strong>3 Donor (contoh, hotel/restoran/retail):</strong> Hotel Gran Melia (Kuningan, contoh), Restoran Sederhana Matraman, Supermarket Retail Cakung.</li>
+  <li><strong>5 Panti (lokasi nyata Jakarta Timur):</strong> Panti Istana Yatim YDKJT (Cakung) &mdash; <em>contoh nyata pengalihan MBG saat PJJ</em>, Panti Yatim &amp; Dhuafa Mizan Amanah (Pondok Bambu), PYI Yatim &amp; Zakat Cab. Kebon Pala Halim, Panti Yatim Indonesia Cab. Rawamangun, Panti Yatim Indonesia Cab. Duren Sawit. (kapasitas/kebutuhan = contoh).</li>
+  <li><strong>3 TPS (contoh area Jakarta Timur):</strong> TPS Cakung, TPS Matraman, TPS Duren Sawit.</li>
+</ul>
+<div class="warn"><strong>Catatan data demo:</strong> nama/koordinat panti bersumber dari listing publik; kapasitas/kebutuhan porsi dan titik donor/TPS adalah data contoh untuk simulasi. Untuk reset data ke seed awal: hapus Local Storage/data situs browser lalu muat ulang.</div>
+
+<h2 id="s8">8. Tangkapan Layar Antarmuka (Screenshot)</h2>
+<p>(Sisipkan screenshot halaman-halaman berikut di dokumen PDF kamu)</p>
+<div class="shot"><b>Gambar 1 &mdash; Halaman Login / Register:</b> (sisipkan screenshot)</div>
+<div class="shot"><b>Gambar 2 &mdash; Beranda &amp; Statistik:</b> (sisipkan screenshot)</div>
+<div class="shot"><b>Gambar 3 &mdash; Peta GIS (marker donor/panti/TPS):</b> (sisipkan screenshot)</div>
+<div class="shot"><b>Gambar 4 &mdash; Catat Surplus Makanan (Form Input):</b> (sisipkan screenshot)</div>
+<div class="shot"><b>Gambar 5 &mdash; AI Matching (Top-3 Panti &amp; keputusan):</b> (sisipkan screenshot)</div>
+<div class="shot"><b>Gambar 6 &mdash; Riwayat Log / Notifikasi:</b> (sisipkan screenshot)</div>
+
+<h2 id="s9">9. Troubleshooting / FAQ</h2>
+<p><strong>Q: Kenapa peta GIS tidak muncul (blank/abu-abu)?</strong><br>
+A: Pastikan perangkat terhubung ke internet. Peta Leaflet memuat tile dari OpenStreetMap secara online. Fitur lain (login, input surplus, AI Matching, log) tetap berfungsi meski peta tidak muncul.</p>
+<p><strong>Q: Kenapa data yang saya input hilang setelah menutup browser?</strong><br>
+A: Data disimpan di <em>localStorage</em> browser. Jika kamu menghapus data situs/cache browser, data akan ter-reset ke seed awal. Pastikan tidak menggunakan mode Incognito.</p>
+<p><strong>Q: Bagaimana cara reset data ke kondisi awal?</strong><br>
+A: Buka pengaturan browser &rarr; Hapus data situs (Cookies &amp; Site Data) untuk domain aplikasi, lalu muat ulang halaman. Sistem akan memuat ulang data seed.</p>
+<p><strong>Q: Kenapa surplus saya langsung masuk ke TPS padahal saya pilih "Layak"?</strong><br>
+A: Sistem mengecek dua hal: kondisi yang dipilih dan apakah waktu expiry sudah lewat dari waktu sekarang. Jika expiry sudah lewat, sistem otomatis menganggapnya TIDAK_LAYAK demi keamanan pangan.</p>
+<p><strong>Q: Apakah aplikasi bisa dijalankan tanpa internet sama sekali?</strong><br>
+A: Bisa, dengan membuka file <code>website-statis/index.html</code> secara lokal. Namun peta GIS tidak akan termuat tanpa internet. Login, input data, filter kelayakan, AI Matching, dan log tetap berjalan normal.</p>
+<p><strong>Q: Bagaimana cara menambah akun atau panti/TPS baru?</strong><br>
+A: Gunakan tab <strong>Daftar</strong> di halaman login untuk membuat akun baru. Untuk menambah panti atau TPS, buka menu <strong>Panti Asuhan</strong> atau <strong>TPS</strong> lalu isi formulir tambah data.</p>
+<p><strong>Q: Data lokasi lama (MBG) masih muncul, bagaimana?</strong><br>
+A: Hapus Local Storage/data situs untuk domain aplikasi lalu refresh (atau buka incognito) agar seed terbaru termuat.</p>
+
+<h2 id="s10">10. Catatan Teknis</h2>
+<ul>
+  <li><strong>Demo statis:</strong> HTML + CSS + JavaScript murni, tanpa backend/server.</li>
+  <li><strong>Penyimpanan:</strong> localStorage browser (per perangkat &amp; browser). Hapus data browser = reset ke seed awal.</li>
+  <li><strong>Peta:</strong> Leaflet + OpenStreetMap (tile online), perhitungan jarak Haversine.</li>
+  <li><strong>Repo:</strong> juga menyertakan versi full-stack (FastAPI + SQLite + React/Vite) beserta unit test AI matching &amp; kelayakan.</li>
 </ul>
 
-<h2>8. Catatan Teknis</h2>
-<ul>
-  <li>Demo statis: HTML + CSS + JavaScript murni, tanpa backend/server.</li>
-  <li>Data disimpan di <strong>localStorage</strong> browser (perangkat &amp; browser yang sama). Hapus data browser = reset ke seed awal.</li>
-  <li>Repo juga menyertakan versi full-stack (FastAPI + React) beserta unit test AI matching &amp; kelayakan.</li>
-</ul>
+<p class="small" style="margin-top:28px;border-top:1px solid #dbe6e0;padding-top:10px;">FoodBridge AI &middot; Manual Book v1.1 &middot; <a href="https://github.com/naylaaurellia18-web/foodbridge-ai">https://github.com/naylaaurellia18-web/foodbridge-ai</a></p>
 
-<div class="footer">FoodBridge AI &middot; Manual Book v1.0 &middot; https://github.com/naylaaurellia18-web/foodbridge-ai</div>
-</body></html>
+</body>
+</html>
