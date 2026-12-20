@@ -158,7 +158,8 @@
       setTimeout(() => { switchAuthTab('login'); $('loginUsername').value = username; ok.textContent=''; }, 900);
     });
 
-    $('btnLogout').addEventListener('click', () => { clearSession(); showAuth(); toast('Anda telah keluar.'); });
+    $('btnLogout')?.addEventListener('click', () => { clearSession(); showAuth(); toast('Anda telah keluar.'); });
+    $('btnLogoutIcon')?.addEventListener('click', () => { clearSession(); showAuth(); toast('Anda telah keluar.'); });
   }
 
   function switchAuthTab(which) {
@@ -169,9 +170,12 @@
     $('registerForm').classList.toggle('hidden', isLogin);
     $('loginError').textContent = ''; $('registerError').textContent=''; $('registerSuccess').textContent='';
   }
-  // ---------- NAV ----------
-  const PAGES = ['beranda','donor','matching','panti','tps','dashboard'];
-  const TITLES = { beranda:'Beranda', donor:'Donor MBG', matching:'AI Matching', panti:'Panti Asuhan', tps:'TPS', dashboard:'Dashboard & Peta GIS' };
+  // ---------- NAV (disamakan dengan pola EcoMatch: sidebar + bottomnav + topbar) ----------
+  const PAGES = ['beranda','gis','donor','matching','panti','tps','dashboard','notif','akun'];
+  const TITLES = { beranda:'Beranda', gis:'Peta GIS', donor:'Catat Surplus Makanan', matching:'AI Matching', panti:'Data Panti Asuhan', tps:'TPS', dashboard:'Riwayat & Log Distribusi', notif:'Notifikasi', akun:'Ganti Kata Sandi' };
+
+  function openSidebar(){ document.body.classList.add('sb-open'); }
+  function closeSidebar(){ document.body.classList.remove('sb-open'); }
 
   function navigate(page) {
     PAGES.forEach(p => {
@@ -181,18 +185,29 @@
     document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.page === page);
     });
+    document.querySelectorAll('.bottomnav-item[data-page]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === page);
+    });
     $('pageTitle').textContent = TITLES[page] || page;
-    if (page === 'dashboard') renderMap();
+    closeSidebar();
+    if (page === 'gis') renderMap();
+    if (page === 'dashboard') { renderDashboard(); renderLogs(); }
     if (page === 'matching') refreshMatchSelect();
+    if (page === 'notif') renderNotif();
   }
 
   function bindNav() {
     document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.page));
     });
+    document.querySelectorAll('.bottomnav-item[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.page));
+    });
     $('goDonor').addEventListener('click', () => navigate('donor'));
     $('goDash').addEventListener('click', () => navigate('dashboard'));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
+    $('menuToggle')?.addEventListener('click', () => document.body.classList.contains('sb-open') ? closeSidebar() : openSidebar());
+    $('sidebarOverlay')?.addEventListener('click', closeSidebar);
   }
 
   // ---------- SURPLUS / KELAYAKAN ----------
@@ -354,6 +369,54 @@
     renderAll();
     return { item, top3, best };
   }
+  // ---------- NOTIFIKASI (fitur EcoMatch-like) ----------
+  function pushNotif(text, tone) {
+    const list = load(K.notif, []);
+    list.unshift({ id: uid(), time: nowIso(), text, tone: tone || 'info', read: false });
+    save(K.notif, list.slice(0, 50));
+    renderNotifBadge();
+  }
+  function renderNotifBadge() {
+    const n = load(K.notif, []).filter(x => !x.read).length;
+    const b = $('notifBadge');
+    if (b) { b.style.display = n ? '' : 'none'; b.textContent = String(n); }
+  }
+  function renderNotif() {
+    const list = load(K.notif, []);
+    const box = $('notifList');
+    if (!box) return;
+    if (!list.length) { box.innerHTML = '<div class="empty-row" style="padding:18px">Belum ada notifikasi.</div>'; return; }
+    box.innerHTML = list.map(n => `
+      <div class="notif-item ${n.read ? 'is-read' : ''}">
+        <div class="notif-dot ${n.tone==='ok'?'dot-green':n.tone==='err'?'dot-red':'dot-blue'}"></div>
+        <div class="notif-body"><div class="notif-text">${esc(n.text)}</div><div class="notif-time">${fmtTime(n.time)}</div></div>
+      </div>`).join('');
+  }
+
+  function bindAkun() {
+    $('btnClearNotif')?.addEventListener('click', () => {
+      const list = load(K.notif, []).map(n => ({...n, read:true}));
+      save(K.notif, list); renderNotif(); renderNotifBadge(); toast('Notifikasi ditandai dibaca.');
+    });
+    $('passForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = getSession();
+      if (!s) return;
+      const users = load(K.users, []);
+      const u = users.find(x => x.id === s.id);
+      const msg = $('passMsg'); msg.textContent=''; msg.className='form-error';
+      if (!u) { msg.textContent='Sesi tidak valid.'; return; }
+      if ($('oldPass').value !== u.password) { msg.textContent='Kata sandi lama salah.'; return; }
+      const np = $('newPass').value, np2 = $('newPass2').value;
+      if (np.length < 6) { msg.textContent='Kata sandi baru minimal 6 karakter.'; return; }
+      if (np !== np2) { msg.textContent='Konfirmasi kata sandi tidak cocok.'; return; }
+      u.password = np; save(K.users, users);
+      $('passForm').reset();
+      msg.className='form-success'; msg.textContent='Kata sandi berhasil diperbarui.';
+      toast('Kata sandi diperbarui.', 'ok');
+    });
+  }
+
   // ---------- RENDER ----------
   function renderAll() {
     renderStats();
@@ -681,12 +744,13 @@
     bindNav();
     bindForms();
     bindMatching();
+    bindAkun();
     setDefaultTimes();
     // hydrate aside counts on auth screen
     updateAsideCounts();
 
     const s = getSession();
-    if (s) showApp(); else showAuth();
+    if (s) { showApp(); renderNotifBadge(); } else showAuth();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
