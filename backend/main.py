@@ -49,8 +49,14 @@ def health():
     return {"status": "ok"}
 
 
+_FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+
 @app.get("/")
 def root():
+    index = _FRONTEND_DIST / "index.html"
+    if index.is_file():
+        return FileResponse(str(index))
     return {
         "name": "FoodBridge AI",
         "status": "ok",
@@ -68,7 +74,6 @@ app.include_router(logs.router)
 
 
 # Serve built frontend (single-service deploy). Build with: cd frontend && npm run build
-_FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 if _FRONTEND_DIST.is_dir():
     _assets = _FRONTEND_DIST / "assets"
     if _assets.is_dir():
