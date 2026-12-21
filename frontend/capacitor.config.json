@@ -1,0 +1,6 @@
+{
+  "appId": "id.foodbridge.ai",
+  "appName": "FoodBridge AI",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
